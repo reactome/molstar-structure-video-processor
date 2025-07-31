@@ -187,9 +187,7 @@ export async function encodeWebmAnimation<A extends PluginStateAnimation>(plugin
         }
         // console.timeEnd('Rendering');
         ffmpeg(Readable.from(images), {logger: console})
-            // .videoCodec("hevc_videotoolbox")
-            .videoCodec("hevc_nvenc")
-            // .videoCodec("libx265")
+            .videoCodec("hevc_videotoolbox")
             .addInputOption([
                 `-s ${width}x${height}`,
                 `-pix_fmt rgba`,
@@ -197,15 +195,8 @@ export async function encodeWebmAnimation<A extends PluginStateAnimation>(plugin
             ])
             .inputFormat('rawvideo')
             .addOption([
-                '-tag:v hvc1',
-                // '-pix_fmt yuva420p',
-                // '-crf 28',
-                // '-preset medium'
-                // '-profile:v 1',
-                // '-b:v 20k',
-                // '-crf 50',
-                // `-qscale:v 1`,
-                // '-alpha_bits 1',
+                `-tag:v hvc1`,
+		`-alpha_quality 0.5`,
             ])
             .on('end', () => {
                 // console.timeEnd(outputFilename)
