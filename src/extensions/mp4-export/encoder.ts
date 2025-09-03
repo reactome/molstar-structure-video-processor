@@ -196,7 +196,8 @@ export async function encodeWebmAnimation<A extends PluginStateAnimation>(plugin
             .inputFormat('rawvideo')
             .addOption([
                 `-tag:v hvc1`,
-		`-alpha_quality 0.5`,
+                `-alpha_quality 0.2`,
+                `-pix_fmt bgra`,
             ])
             .on('end', () => {
                 // console.timeEnd(outputFilename)
